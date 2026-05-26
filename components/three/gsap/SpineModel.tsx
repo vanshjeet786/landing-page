@@ -30,7 +30,7 @@ export function SpineModel({ isVisible = true }: { isVisible?: boolean }) {
   const injuredIndex = 8
 
   useEffect(() => {
-    if (!groupRef.current || !isVisible) return
+    if (!isVisible) return
 
     const ctx = gsap.context(() => {
       // Create a dummy object to track scroll progress
@@ -47,6 +47,7 @@ export function SpineModel({ isVisible = true }: { isVisible?: boolean }) {
           scrub: 1,
         },
         onUpdate: () => {
+          if (!groupRef.current) return;
           const p = progressTracker.val;
 
           // Rotate spine based on scroll progress

@@ -13,7 +13,7 @@ export function JointModel({ isVisible = true }: { isVisible?: boolean }) {
   const jointMaterialRef = useRef<THREE.MeshPhysicalMaterial>(null!)
 
   useEffect(() => {
-    if (!groupRef.current || !isVisible) return
+    if (!isVisible) return
 
     const ctx = gsap.context(() => {
       const progressTracker = { val: 0 };
@@ -28,6 +28,7 @@ export function JointModel({ isVisible = true }: { isVisible?: boolean }) {
           scrub: 1,
         },
         onUpdate: () => {
+          if (!groupRef.current) return;
           const p = progressTracker.val;
 
           groupRef.current.rotation.y = p * Math.PI * 4;

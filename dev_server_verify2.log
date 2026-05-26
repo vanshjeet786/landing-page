@@ -1,0 +1,32 @@
+
+> stance-health-web@1.0.0 dev
+> next dev
+
+▲ Next.js 16.2.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.2:3000
+✓ Ready in 955ms
+
+Error: Route "/back-spine" used `searchParams.concept`. `searchParams` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at BackSpine (app/back-spine/page.tsx:6:28)
+  4 | export default function BackSpine({ searchParams }: { searchParams: { concept?: string } }) {
+  5 |   // Set concept to a dark theme by default, e.g. 2
+> 6 |   const concept = parseInt(searchParams?.concept || '2')
+    |                            ^
+  7 |   return <ConceptLayout content={content.back} concept={concept} pageType="injury" />
+  8 | }
+  9 |
+ GET /back-spine 200 in 2.2s (next.js: 733ms, application-code: 1440ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been deprecated. Using PCFShadowMap instead.
+Error: Route "/sports-injury" used `searchParams.concept`. `searchParams` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at SportsInjury (app/sports-injury/page.tsx:6:28)
+  4 | export default function SportsInjury({ searchParams }: { searchParams: { concept?: string }...
+  5 |   // Set concept to a dark theme by default, e.g. 4
+> 6 |   const concept = parseInt(searchParams?.concept || '4')
+    |                            ^
+  7 |   return <ConceptLayout content={content.sports} concept={concept} pageType="injury" />
+  8 | }
+  9 |
+ GET /sports-injury 200 in 298ms (next.js: 29ms, application-code: 270ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
