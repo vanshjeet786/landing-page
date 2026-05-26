@@ -1,0 +1,35 @@
+--- components/three/ConceptScene.tsx
++++ components/three/ConceptScene.tsx
+@@ -10,6 +10,14 @@
+   part?: string;
+   type?: 'background' | 'inline';
+ }
++
++function SafeCanvas({ children, ...props }: any) {
++  return (
++    <Canvas {...props} eventSource={typeof window !== 'undefined' ? document.getElementById('root-body') || document.body : undefined}>
++      {children}
++    </Canvas>
++  )
++}
+
+ export function ConceptScene({ concept, part = 'body', type = 'background' }: ConceptSceneProps) {
+   const conceptMap: Record<string, number> = {
+@@ -26,7 +34,7 @@
+   return (
+     <div className={`${type === 'background' ? 'fixed inset-0 z-0' : 'w-full h-full relative min-h-[400px]'} pointer-events-none`}>
+       <ClientOnly>
+-      <Canvas shadows dpr={[1, 2]}>
++      <SafeCanvas shadows dpr={[1, 2]}>
+         <PerspectiveCamera makeDefault position={[0, 0, 5]} fov={50} />
+
+         {concept === 'championship' && (
+@@ -54,7 +62,7 @@
+               <ValdTech active={concept === 'championship' || concept === 'bio-scanner'} />
+            {/* </ScrollControls> */}
+         </Suspense>
+-      </Canvas>
++      </SafeCanvas>
+       </ClientOnly>
+     </div>
+   )

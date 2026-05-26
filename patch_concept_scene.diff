@@ -1,0 +1,26 @@
+--- components/three/ConceptScene.tsx
++++ components/three/ConceptScene.tsx
+@@ -4,6 +4,7 @@
+ import { PerspectiveCamera, Environment, Float, ScrollControls } from '@react-three/drei'
+ import { Anatomy } from './Anatomy'
+ import { ValdTech } from './ValdTech'
++import { ClientOnly } from '../ClientOnlyCanvas'
+
+ interface ConceptSceneProps {
+   concept: string;
+@@ -24,6 +25,7 @@
+
+   return (
+     <div className={`${type === 'background' ? 'fixed inset-0 z-0' : 'w-full h-full relative min-h-[400px]'} pointer-events-none`}>
++      <ClientOnly>
+       <Canvas shadows dpr={[1, 2]}>
+         <PerspectiveCamera makeDefault position={[0, 0, 5]} fov={50} />
+
+@@ -53,6 +55,7 @@
+            {/* </ScrollControls> */}
+         </Suspense>
+       </Canvas>
++      </ClientOnly>
+     </div>
+   )
+ }

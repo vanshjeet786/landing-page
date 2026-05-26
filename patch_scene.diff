@@ -1,0 +1,10 @@
+--- components/three/ConceptScene.tsx
++++ components/three/ConceptScene.tsx
+@@ -23,7 +23,7 @@
+   const isDark = concept === 'championship' || concept === 'bio-scanner' || concept === 'neo-human';
+
+   return (
+-    <div className={`${type === 'background' ? 'fixed inset-0 z-0' : 'w-full h-full'} pointer-events-none`}>
++    <div className={`${type === 'background' ? 'fixed inset-0 z-0' : 'w-full h-full relative min-h-[400px]'} pointer-events-none`}>
+       <Canvas shadows dpr={[1, 2]}>
+         <PerspectiveCamera makeDefault position={[0, 0, 5]} fov={50} />
