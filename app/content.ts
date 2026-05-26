@@ -16,7 +16,7 @@ export const content = {
       }
     ],
     sections: [
-      { id: 'back', title: 'Back & Spine', link: '/back-spine' },
+      { id: 'back', title: 'Back & Spine', link: '/back-pain' },
       { id: 'knee', title: 'Knee Rehab', link: '/knee-pain' },
       { id: 'sports', title: 'Sports Injury', link: '/sports-injury' },
       { id: 'womens', title: 'Women\'s Health', link: '/womens-health' }

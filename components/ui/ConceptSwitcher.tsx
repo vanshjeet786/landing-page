@@ -1,5 +1,5 @@
 "use client"
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useRouter, useSearchParams, usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 
@@ -13,10 +13,15 @@ const CONCEPTS = [
 
 export function ConceptSwitcher() {
   const [isOpen, setIsOpen] = useState(false)
+  const [isMounted, setIsMounted] = useState(false)
   const router = useRouter()
   const searchParams = useSearchParams()
   const pathname = usePathname()
   const currentConcept = searchParams.get('concept') || 'neo-human'
+
+  useEffect(() => {
+    setIsMounted(true)
+  }, [])
 
   const switchConcept = (id: string) => {
     const params = new URLSearchParams(searchParams.toString())
@@ -24,6 +29,8 @@ export function ConceptSwitcher() {
     router.push(`${pathname}?${params.toString()}`)
     setIsOpen(false)
   }
+
+  if (!isMounted) return null
 
   return (
     <div className="fixed bottom-8 right-8 z-[100]">
