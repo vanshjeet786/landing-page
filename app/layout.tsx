@@ -34,8 +34,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${unbounded.variable} ${montserrat.variable} scroll-smooth`}>
-      <body className="font-montserrat bg-off-white text-navy m-0 p-0 selection:bg-lime selection:text-navy">
+    <html lang="en" suppressHydrationWarning className={`${unbounded.variable} ${montserrat.variable} scroll-smooth`}>
+      <body suppressHydrationWarning className="font-montserrat bg-off-white text-navy m-0 p-0 selection:bg-lime selection:text-navy">
         <Suspense fallback={null}>
           <ConceptSwitcher />
         </Suspense>

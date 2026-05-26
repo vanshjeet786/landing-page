@@ -11,7 +11,7 @@ export function Navigation({ type = 'top' }) {
 
   const links = [
     { name: 'Home', href: '/' },
-    { name: 'Back & Spine', href: '/back-spine' },
+    { name: 'Back & Spine', href: '/back-pain' },
     { name: 'Knee Pain', href: '/knee-pain' },
     { name: 'Sports Injury', href: '/sports-injury' },
     { name: 'Women\'s Health', href: '/womens-health' },
