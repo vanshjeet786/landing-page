@@ -1,0 +1,50 @@
+Replicate the 'Sports Injury' page for a Next.js application perfectly for Desktop resolution. Use Concept 1 (The Kinetic Lab - Grid Overlay) for the visual theme.
+I want you to generate the entire integrated page, meaning combine the `ConceptLayout` wrapper, the specific content for the sports injury page, and approximate or integrate the 3D scene. Ensure Navigation placeholders are present.
+
+Below are the exact code snippets from our codebase to ensure 100% fidelity:
+
+**1. Content (from `content.ts`)**
+```typescript
+const content = {
+  id: 'sports',
+  title: "Built to recover. Trained to perform.",
+  subtitle: "Elite Sports Rehab",
+  hero: "Return to play, stronger than before.",
+  tech: "Powered by VALD Technology",
+  description: "For the competitive athlete, 'good enough' isn't enough. We treat your injury as a training phase, using RunScribe and ForceDecks to monitor your symmetry and power output in real-time.",
+  benefits: [
+    "Ligament and muscle strain rehabilitation.",
+    "Injury prevention and movement screens.",
+    "Return-to-sport testing and benchmarks."
+  ]
+}
+```
+
+**2. Layout Wrapper (from `components/ConceptLayout.tsx`)**
+The `concept` is `1`, so the background is `bg-off-white` and text is `text-navy`. Include the grid overlay from Concept 1.
+```tsx
+// Grid Overlay for Concept 1
+<div className="fixed inset-0 pointer-events-none border-[0.5px] border-navy/10 grid grid-cols-12 grid-rows-12 opacity-40">
+  {Array.from({ length: 144 }).map((_, i) => (
+    <div key={i} className="border-[0.5px] border-navy/10" />
+  ))}
+</div>
+```
+Follow the rest of the layout structure:
+- Navigation at top.
+- HERO SECTION with title, subtitle, CTA button.
+- DATA / SCIENCE SECTION with description and tech stack in a backdrop blurred box.
+- INJURY TRANSITION SECTION ("The Fix. Scrolling to Recovery").
+- BENEFITS SECTION ("Engineered for Your Success" and list of benefits).
+- FOOTER.
+
+**3. Design System & Styling (from `tailwind.config.js` and `globals.css`)**
+- Colors: `lime` (#ddfe71), `navy` (#132644), `off-white` (#fbf9ed), `near-black` (#2f2f32).
+- Font: `Unbounded` for headers and distinctive text, `Montserrat` for body text. Headings are uppercase.
+- Global Styles: `.sharp-border` means NO rounded corners anywhere (`rounded-none`).
+
+**4. 3D Scene Approximation**
+For the 'sports' ID, the scene usually uses `JointModel` representing an ankle/knee joint with a glowing red capsule.
+Since you are generating a static UI preview, create a visual approximation of a 3D joint model in the background that sits behind the content, perhaps with a subtle red (`#ff3333`) glowing point to represent the injury.
+
+Please make sure the layout uses Tailwind CSS classes exactly as described, maintaining the spacious padding (`px-12 md:px-24`), large typography (`text-6xl md:text-[12rem]`), and color contrast. Ensure it looks like a high-end, modern sports performance clinic website.
