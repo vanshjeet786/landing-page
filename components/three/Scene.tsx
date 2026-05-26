@@ -4,6 +4,15 @@ import { ScrollControls, Scroll, Environment, Float, PerspectiveCamera } from '@
 import { Anatomy } from './Anatomy'
 import { ValdTech } from './ValdTech'
 import { SpineModel, JointModel } from './gsap'
+import { ClientOnly } from '../ClientOnlyCanvas'
+
+function SafeCanvas({ children, ...props }: any) {
+  return (
+    <Canvas {...props} eventSource={typeof window !== 'undefined' ? document.getElementById('root-body') || document.body : undefined}>
+      {children}
+    </Canvas>
+  )
+}
 
 export default function Scene({ concept = 1, part = 'body' }) {
   const isDark = concept === 2 || concept === 4;
@@ -14,7 +23,8 @@ export default function Scene({ concept = 1, part = 'body' }) {
 
   return (
     <div className="fixed inset-0 z-0 pointer-events-none">
-      <Canvas shadows dpr={[1, 2]}>
+      <ClientOnly>
+      <SafeCanvas shadows dpr={[1, 2]}>
         <PerspectiveCamera makeDefault position={[0, 0, 5]} fov={50} />
 
         {/* Cinematic Lighting for Concept 2 */}
@@ -48,7 +58,8 @@ export default function Scene({ concept = 1, part = 'body' }) {
           </ScrollControls>
         )}
 
-      </Canvas>
+      </SafeCanvas>
+      </ClientOnly>
     </div>
   )
 }

@@ -1,0 +1,11 @@
+--- components/three/ConceptScene.tsx
++++ components/three/ConceptScene.tsx
+@@ -24,7 +24,7 @@
+
+   return (
+     <div className={`${type === 'background' ? 'fixed inset-0 z-0' : 'w-full h-full relative min-h-[400px]'} pointer-events-none`}>
+-      <Canvas shadows dpr={[1, 2]} eventSource={typeof window !== 'undefined' ? document.body : undefined}>
++      <Canvas shadows dpr={[1, 2]}>
+         <PerspectiveCamera makeDefault position={[0, 0, 5]} fov={50} />
+
+         {concept === 'championship' && (

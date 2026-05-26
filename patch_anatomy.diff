@@ -1,0 +1,31 @@
+--- components/three/Anatomy.tsx
++++ components/three/Anatomy.tsx
+@@ -21,7 +21,12 @@
+   const particleRef = useRef<any>(null!)
+
+   useFrame((state, delta) => {
+-    const offset = scroll.offset
++    let offset = 0;
++    try {
++      if (scroll && scroll.offset !== undefined) offset = scroll.offset;
++    } catch (e) {
++      // ignore
++    }
+
+     // Different rotation logic per concept
+     if (concept === 1) { // Kinetic Flow
+@@ -52,7 +57,12 @@
+ function AnatomyModel({ concept, scroll, particles, particleRef, part }: any) {
+   const meshRef = useRef<THREE.Mesh>(null!)
+
+   useFrame(() => {
+-    const offset = scroll.offset
++    let offset = 0;
++    try {
++      if (scroll && scroll.offset !== undefined) offset = scroll.offset;
++    } catch (e) {
++      // ignore
++    }
+     if (meshRef.current && meshRef.current.material) {
+       const mat = meshRef.current.material as any
+       // Color Story per Concept

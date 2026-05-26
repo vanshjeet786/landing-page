@@ -1,0 +1,20 @@
+--- components/three/ConceptScene.tsx
++++ components/three/ConceptScene.tsx
+@@ -40,15 +40,15 @@
+         <Environment preset={isDark ? "night" : "city"} />
+
+         <Suspense fallback={null}>
+-           <ScrollControls pages={3} damping={0.1}>
++           {/* <ScrollControls pages={3} damping={0.1}> */}
+               <Float
+                 speed={concept === 'kinetic-flow' ? 3 : 2}
+                 rotationIntensity={concept === 'kinetic-flow' ? 2 : 0.5}
+                 floatIntensity={concept === 'kinetic-flow' ? 2 : 0.5}
+               >
+                 <Anatomy concept={conceptId} part={part} />
+               </Float>
+               <ValdTech active={concept === 'championship' || concept === 'bio-scanner'} />
+-           </ScrollControls>
++           {/* </ScrollControls> */}
+         </Suspense>
+       </Canvas>

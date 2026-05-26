@@ -1,0 +1,35 @@
+--- components/three/Scene.tsx
++++ components/three/Scene.tsx
+@@ -6,6 +6,14 @@
+ import { SpineModel, JointModel } from './gsap'
+ import { ClientOnly } from '../ClientOnlyCanvas'
+
++function SafeCanvas({ children, ...props }: any) {
++  return (
++    <Canvas {...props} eventSource={typeof window !== 'undefined' ? document.getElementById('root-body') || document.body : undefined}>
++      {children}
++    </Canvas>
++  )
++}
++
+ export default function Scene({ concept = 1, part = 'body' }) {
+   const isDark = concept === 2 || concept === 4;
+
+@@ -16,7 +24,7 @@
+   return (
+     <div className="fixed inset-0 z-0 pointer-events-none">
+       <ClientOnly>
+-      <Canvas shadows dpr={[1, 2]}>
++      <SafeCanvas shadows dpr={[1, 2]}>
+         <PerspectiveCamera makeDefault position={[0, 0, 5]} fov={50} />
+
+         {/* Cinematic Lighting for Concept 2 */}
+@@ -50,7 +58,7 @@
+           </ScrollControls>
+         )}
+
+-      </Canvas>
++      </SafeCanvas>
+       </ClientOnly>
+     </div>
+   )

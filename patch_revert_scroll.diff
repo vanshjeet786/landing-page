@@ -1,0 +1,29 @@
+--- components/three/ConceptScene.tsx
++++ components/three/ConceptScene.tsx
+@@ -1,7 +1,7 @@
+ "use client"
+ import React, { Suspense } from 'react'
+ import { Canvas } from '@react-three/fiber'
+-import { PerspectiveCamera, Environment, Float, ScrollControls } from '@react-three/drei'
++import { PerspectiveCamera, Environment, Float, ScrollControls, Scroll } from '@react-three/drei'
+ import { Anatomy } from './Anatomy'
+ import { ValdTech } from './ValdTech'
+ import { ClientOnly } from '../ClientOnlyCanvas'
+@@ -53,7 +53,7 @@
+         <Environment preset={isDark ? "night" : "city"} />
+
+         <Suspense fallback={null}>
+-           {/* <ScrollControls pages={3} damping={0.1}> */}
++           <ScrollControls pages={3} damping={0.1}>
+               <Float
+                 speed={concept === 'kinetic-flow' ? 3 : 2}
+                 rotationIntensity={concept === 'kinetic-flow' ? 2 : 0.5}
+@@ -62,7 +62,7 @@
+                 <Anatomy concept={conceptId} part={part} />
+               </Float>
+               <ValdTech active={concept === 'championship' || concept === 'bio-scanner'} />
+-           {/* </ScrollControls> */}
++           </ScrollControls>
+         </Suspense>
+       </SafeCanvas>
+       </ClientOnly>

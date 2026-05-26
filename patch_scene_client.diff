@@ -1,0 +1,26 @@
+--- components/three/Scene.tsx
++++ components/three/Scene.tsx
+@@ -4,6 +4,7 @@
+ import { Anatomy } from './Anatomy'
+ import { ValdTech } from './ValdTech'
+ import { SpineModel, JointModel } from './gsap'
++import { ClientOnly } from '../ClientOnlyCanvas'
+
+ export default function Scene({ concept = 1, part = 'body' }) {
+   const isDark = concept === 2 || concept === 4;
+@@ -14,6 +15,7 @@
+
+   return (
+     <div className="fixed inset-0 z-0 pointer-events-none">
++      <ClientOnly>
+       <Canvas shadows dpr={[1, 2]}>
+         <PerspectiveCamera makeDefault position={[0, 0, 5]} fov={50} />
+
+@@ -49,6 +51,7 @@
+         )}
+
+       </Canvas>
++      </ClientOnly>
+     </div>
+   )
+ }

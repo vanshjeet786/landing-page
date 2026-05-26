@@ -1,14 +1,23 @@
 "use client"
 import React, { Suspense } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { PerspectiveCamera, Environment, Float, ScrollControls } from '@react-three/drei'
+import { PerspectiveCamera, Environment, Float, ScrollControls, Scroll } from '@react-three/drei'
 import { Anatomy } from './Anatomy'
 import { ValdTech } from './ValdTech'
+import { ClientOnly } from '../ClientOnlyCanvas'
 
 interface ConceptSceneProps {
   concept: string;
   part?: string;
   type?: 'background' | 'inline';
+}
+
+function SafeCanvas({ children, ...props }: any) {
+  return (
+    <Canvas {...props} eventSource={typeof window !== 'undefined' ? document.getElementById('root-body') || document.body : undefined}>
+      {children}
+    </Canvas>
+  )
 }
 
 export function ConceptScene({ concept, part = 'body', type = 'background' }: ConceptSceneProps) {
@@ -24,8 +33,9 @@ export function ConceptScene({ concept, part = 'body', type = 'background' }: Co
   const isDark = concept === 'championship' || concept === 'bio-scanner' || concept === 'neo-human';
 
   return (
-    <div className={`${type === 'background' ? 'fixed inset-0 z-0' : 'w-full h-full'} pointer-events-none`}>
-      <Canvas shadows dpr={[1, 2]}>
+    <div className={`${type === 'background' ? 'fixed inset-0 z-0' : 'w-full h-full relative min-h-[400px]'} pointer-events-none`}>
+      <ClientOnly>
+      <SafeCanvas shadows dpr={[1, 2]}>
         <PerspectiveCamera makeDefault position={[0, 0, 5]} fov={50} />
 
         {concept === 'championship' && (
@@ -57,7 +67,8 @@ export function ConceptScene({ concept, part = 'body', type = 'background' }: Co
               <ValdTech active={concept === 'championship' || concept === 'bio-scanner'} />
            </ScrollControls>
         </Suspense>
-      </Canvas>
+      </SafeCanvas>
+      </ClientOnly>
     </div>
   )
 }
