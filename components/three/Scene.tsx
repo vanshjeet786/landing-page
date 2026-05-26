@@ -3,9 +3,14 @@ import { Canvas } from '@react-three/fiber'
 import { ScrollControls, Scroll, Environment, Float, PerspectiveCamera } from '@react-three/drei'
 import { Anatomy } from './Anatomy'
 import { ValdTech } from './ValdTech'
+import { SpineModel, JointModel } from './gsap'
 
 export default function Scene({ concept = 1, part = 'body' }) {
   const isDark = concept === 2 || concept === 4;
+
+  // We check if this is a GSAP page. If so, we bypass ScrollControls
+  // so GSAP can take over the main document scroll.
+  const isGsapPage = part === 'back' || part === 'sports';
 
   return (
     <div className="fixed inset-0 z-0 pointer-events-none">
@@ -29,12 +34,20 @@ export default function Scene({ concept = 1, part = 'body' }) {
 
         <Environment preset={isDark ? "night" : "city"} />
 
-        <ScrollControls pages={4} damping={0.1}>
-          <Float speed={1.5} rotationIntensity={0.5} floatIntensity={0.5}>
-            <Anatomy concept={concept} part={part} />
-          </Float>
-          <ValdTech active={concept === 2 || concept === 4} />
-        </ScrollControls>
+        {isGsapPage ? (
+           <Float speed={1.5} rotationIntensity={0.5} floatIntensity={0.5}>
+             <SpineModel isVisible={part === 'back'} />
+             <JointModel isVisible={part === 'sports'} />
+           </Float>
+        ) : (
+          <ScrollControls pages={4} damping={0.1}>
+            <Float speed={1.5} rotationIntensity={0.5} floatIntensity={0.5}>
+              <Anatomy concept={concept} part={part} />
+            </Float>
+            <ValdTech active={concept === 2 || concept === 4} />
+          </ScrollControls>
+        )}
+
       </Canvas>
     </div>
   )

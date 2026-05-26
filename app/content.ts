@@ -1,5 +1,6 @@
 export const content = {
   home: {
+    id: 'body',
     title: "Pain → Performance. Physiotherapy that goes further.",
     subtitle: "Stance Health",
     hero: "Science-Backed Recovery for the Modern Athlete.",
@@ -26,6 +27,7 @@ export const content = {
     }
   },
   back: {
+    id: 'back',
     title: "From Pain to Performance. Your spine, restored.",
     subtitle: "Back & Spine Health",
     hero: "Precision Spinal Rehabilitation.",
@@ -38,6 +40,7 @@ export const content = {
     ]
   },
   knee: {
+    id: 'knee',
     title: "Get back to full movement. Science-backed knee rehab.",
     subtitle: "Knee Pain Solutions",
     hero: "ACL, Meniscus, and Osteoarthritis recovery.",
@@ -50,6 +53,7 @@ export const content = {
     ]
   },
   sports: {
+    id: 'sports',
     title: "Built to recover. Trained to perform.",
     subtitle: "Elite Sports Rehab",
     hero: "Return to play, stronger than before.",
@@ -62,6 +66,7 @@ export const content = {
     ]
   },
   womens: {
+    id: 'womens',
     title: "Recover stronger. Pelvic health for women.",
     subtitle: "Specialized Pelvic Health",
     hero: "Empowering women through scientific care.",
