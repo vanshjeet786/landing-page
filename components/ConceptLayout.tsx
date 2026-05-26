@@ -1,9 +1,9 @@
 "use client"
-import React from 'react'
+import React, { useRef } from 'react'
 import { Navigation } from './ui/Navigation'
 import { CTAButton } from './ui/CTAButton'
 import Scene from './three/Scene'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion, useScroll } from 'framer-motion'
 
 export default function ConceptLayout({
   content,
@@ -15,7 +15,7 @@ export default function ConceptLayout({
   pageType?: 'home' | 'injury'
 }) {
   const isDark = concept === 2 || concept === 4;
-  const { scrollYProgress } = useScroll();
+  const mainRef = useRef<HTMLElement>(null);
 
   // Concept-specific style overrides
   const getBackground = () => {
@@ -31,7 +31,7 @@ export default function ConceptLayout({
   }
 
   return (
-    <main className={`relative min-h-[400vh] ${getBackground()} ${getTextColor()} transition-colors duration-1000`}>
+    <main ref={mainRef} className={`relative min-h-[400vh] ${getBackground()} ${getTextColor()} transition-colors duration-1000`}>
       <Navigation type={pageType === 'home' ? 'top' : 'sidebar'} />
 
       {/* 3D Scene Background */}
@@ -108,11 +108,11 @@ export default function ConceptLayout({
         </section>
 
         {/* DATA / SCIENCE SECTION */}
-        <section className="h-screen flex items-center justify-end px-12 md:px-24 relative overflow-hidden">
+        <section className="h-screen flex items-center justify-end px-12 md:px-24 relative overflow-hidden pointer-events-none">
           {concept === 4 && (
             <div className="absolute inset-0 bg-gradient-to-r from-transparent to-lime/5" />
           )}
-          <div className="max-w-2xl relative z-10">
+          <div className="max-w-2xl relative z-10 pointer-events-auto">
             <h2 className={`text-4xl font-unbounded mb-8 ${isDark ? 'text-lime' : 'text-navy'}`}>
               Performance × Science
             </h2>
@@ -132,20 +132,22 @@ export default function ConceptLayout({
         </section>
 
         {/* INJURY TRANSITION / FIX SECTION */}
-        <section className="h-screen flex flex-col justify-center px-12 md:px-24 bg-lime text-navy">
+        <section className="h-screen flex flex-col justify-center px-12 md:px-24 bg-lime/10 text-navy pointer-events-none">
            <motion.h2
              initial={{ scale: 0.8, opacity: 0 }}
              whileInView={{ scale: 1, opacity: 1 }}
-             className="text-7xl md:text-[15rem] font-unbounded leading-none tracking-tighter text-center uppercase"
+             className={`text-7xl md:text-[15rem] font-unbounded leading-none tracking-tighter text-center uppercase ${isDark ? 'text-lime' : 'text-navy'}`}
            >
              The Fix.
            </motion.h2>
-           <p className="text-center font-unbounded text-sm mt-8 tracking-[1em] uppercase opacity-50">Scrolling to Recovery</p>
+           <p className={`text-center font-unbounded text-sm mt-8 tracking-[1em] uppercase opacity-50 ${isDark ? 'text-off-white' : 'text-navy'}`}>
+             Scrolling to Recovery
+           </p>
         </section>
 
         {/* BENEFITS SECTION */}
-        <section className="h-screen flex items-center px-12 md:px-24">
-          <div className="grid md:grid-cols-2 gap-24 items-start">
+        <section className="h-screen flex items-center px-12 md:px-24 pointer-events-none">
+          <div className="grid md:grid-cols-2 gap-24 items-start pointer-events-auto w-full">
             <div>
               <h2 className="text-5xl font-unbounded mb-16 leading-none">Engineered for Your Success</h2>
               <div className="space-y-12">
@@ -180,7 +182,7 @@ export default function ConceptLayout({
         </section>
 
         {/* FOOTER */}
-        <footer className="bg-near-black text-off-white px-12 md:px-24 py-32">
+        <footer className="bg-near-black text-off-white px-12 md:px-24 py-32 pointer-events-auto">
           <div className="flex flex-col md:flex-row justify-between gap-24">
             <div className="flex-1">
               <p className="font-unbounded text-lime text-sm mb-12 tracking-widest uppercase">Visit Us</p>

@@ -5,6 +5,108 @@
 ▲ Next.js 16.2.6 (Turbopack)
 - Local:         http://localhost:3000
 - Network:       http://192.168.0.2:3000
-✓ Ready in 494ms
+✓ Ready in 529ms
 
-[?25h
+○ Compiling /back-spine ...
+Error: Route "/back-spine" used `searchParams.concept`. `searchParams` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at BackSpine (app/back-spine/page.tsx:6:28)
+  4 | export default function BackSpine({ searchParams }: { searchParams: { concept?: string } }) {
+  5 |   // Set concept to a dark theme by default, e.g. 2
+> 6 |   const concept = parseInt(searchParams?.concept || '2')
+    |                            ^
+  7 |   return <ConceptLayout content={content.back} concept={concept} pageType="injury" />
+  8 | }
+  9 |
+ GET /back-spine 200 in 8.6s (next.js: 7.4s, application-code: 1248ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] Uncaught TypeError: Cannot read properties of null (reading 'rotation')
+    at SpineModel.useEffect.ctx [as _onUpdate] (components/three/gsap/SpineModel.tsx:53:28)
+    at Array.forEach (<anonymous>)
+    at SpineModel.useEffect (components/three/gsap/SpineModel.tsx:77:22)
+    at Scene (components/three/Scene.tsx:39:14)
+    at ConceptLayout (components/ConceptLayout.tsx:38:7)
+    at BackSpine (app/back-spine/page.tsx:7:10)
+  51 |
+  52 |           // Rotate spine based on scroll progress
+> 53 |           groupRef.current.rotation.y = p * Math.PI * 4;
+     |                            ^
+  54 |           groupRef.current.rotation.z = p * Math.PI * 0.5;
+  55 |           groupRef.current.position.y = p * 2; // move up slightly to center the injured p...
+  56 |
+[browser] Uncaught TypeError: Cannot read properties of null (reading 'rotation')
+    at SpineModel.useEffect.ctx [as _onUpdate] (components/three/gsap/SpineModel.tsx:53:28)
+    at Array.forEach (<anonymous>)
+    at SpineModel.useEffect (components/three/gsap/SpineModel.tsx:77:22)
+    at SpineModel (<anonymous>)
+  51 |
+  52 |           // Rotate spine based on scroll progress
+> 53 |           groupRef.current.rotation.y = p * Math.PI * 4;
+     |                            ^
+  54 |           groupRef.current.rotation.z = p * Math.PI * 0.5;
+  55 |           groupRef.current.position.y = p * 2; // move up slightly to center the injured p...
+  56 |
+[browser] Uncaught TypeError: Cannot read properties of null (reading 'rotation')
+    at SpineModel.useEffect.ctx [as _onUpdate] (components/three/gsap/SpineModel.tsx:53:28)
+    at Array.forEach (<anonymous>)
+    at SpineModel.useEffect (components/three/gsap/SpineModel.tsx:77:22)
+    at Scene (components/three/Scene.tsx:17:7)
+    at ConceptLayout (components/ConceptLayout.tsx:38:7)
+    at BackSpine (app/back-spine/page.tsx:7:10)
+  51 |
+  52 |           // Rotate spine based on scroll progress
+> 53 |           groupRef.current.rotation.y = p * Math.PI * 4;
+     |                            ^
+  54 |           groupRef.current.rotation.z = p * Math.PI * 0.5;
+  55 |           groupRef.current.position.y = p * 2; // move up slightly to center the injured p...
+  56 |
+Error: Route "/sports-injury" used `searchParams.concept`. `searchParams` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+    at SportsInjury (app/sports-injury/page.tsx:6:28)
+  4 | export default function SportsInjury({ searchParams }: { searchParams: { concept?: string }...
+  5 |   // Set concept to a dark theme by default, e.g. 4
+> 6 |   const concept = parseInt(searchParams?.concept || '4')
+    |                            ^
+  7 |   return <ConceptLayout content={content.sports} concept={concept} pageType="injury" />
+  8 | }
+  9 |
+ GET /sports-injury 200 in 965ms (next.js: 870ms, application-code: 94ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] Uncaught TypeError: Cannot read properties of null (reading 'rotation')
+    at JointModel.useEffect.ctx [as _onUpdate] (components/three/gsap/JointModel.tsx:33:28)
+    at Array.forEach (<anonymous>)
+    at JointModel.useEffect (components/three/gsap/JointModel.tsx:57:22)
+    at Scene (components/three/Scene.tsx:40:14)
+    at ConceptLayout (components/ConceptLayout.tsx:38:7)
+    at SportsInjury (app/sports-injury/page.tsx:7:10)
+  31 |           const p = progressTracker.val;
+  32 |
+> 33 |           groupRef.current.rotation.y = p * Math.PI * 4;
+     |                            ^
+  34 |           groupRef.current.rotation.z = p * Math.PI * 0.25;
+  35 |
+  36 |           const topBone = groupRef.current.children[0];
+[browser] Uncaught TypeError: Cannot read properties of null (reading 'rotation')
+    at JointModel.useEffect.ctx [as _onUpdate] (components/three/gsap/JointModel.tsx:33:28)
+    at Array.forEach (<anonymous>)
+    at JointModel.useEffect (components/three/gsap/JointModel.tsx:57:22)
+    at JointModel (<anonymous>)
+  31 |           const p = progressTracker.val;
+  32 |
+> 33 |           groupRef.current.rotation.y = p * Math.PI * 4;
+     |                            ^
+  34 |           groupRef.current.rotation.z = p * Math.PI * 0.25;
+  35 |
+  36 |           const topBone = groupRef.current.children[0];
+[browser] Uncaught TypeError: Cannot read properties of null (reading 'rotation')
+    at JointModel.useEffect.ctx [as _onUpdate] (components/three/gsap/JointModel.tsx:33:28)
+    at Array.forEach (<anonymous>)
+    at JointModel.useEffect (components/three/gsap/JointModel.tsx:57:22)
+    at Scene (components/three/Scene.tsx:17:7)
+    at ConceptLayout (components/ConceptLayout.tsx:38:7)
+    at SportsInjury (app/sports-injury/page.tsx:7:10)
+  31 |           const p = progressTracker.val;
+  32 |
+> 33 |           groupRef.current.rotation.y = p * Math.PI * 4;
+     |                            ^
+  34 |           groupRef.current.rotation.z = p * Math.PI * 0.25;
+  35 |
+  36 |           const topBone = groupRef.current.children[0];
