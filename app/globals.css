@@ -1,6 +1,12 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --color-lime: #ddfe71;
+  --color-navy: #132644;
+  --color-off-white: #fbf9ed;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-unbounded: "Unbounded", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
 
 :root {
   --lime: #ddfe71;
@@ -13,11 +19,12 @@
 }
 
 body {
-  @apply overflow-x-hidden;
+  overflow-x: hidden;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  @apply font-unbounded uppercase;
+  font-family: var(--font-unbounded), "Unbounded", sans-serif;
+  text-transform: uppercase;
 }
 
 .sharp-border {
