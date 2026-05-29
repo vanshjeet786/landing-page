@@ -14,7 +14,7 @@ export default function KineticFlowPelvic() {
 
       <header className="p-12 flex justify-between items-center relative z-20">
         <Link href={`/?concept=${concept}`} className="text-2xl font-black italic">KINETIC<span className="text-[#addcec]">FLOW</span></Link>
-        <span className="text-xs font-bold uppercase tracking-[0.4em] opacity-30">Women's Health</span>
+        <span className="text-xs font-bold uppercase tracking-[0.4em] opacity-30">Women&apos;s Health</span>
       </header>
 
       <main className="relative z-10 px-12 md:px-24 py-12">

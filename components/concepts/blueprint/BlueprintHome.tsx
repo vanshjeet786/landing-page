@@ -37,7 +37,7 @@ export default function BlueprintHome() {
                 REBUILDING <br/><span className="text-[#fe7833]">HUMAN</span> <br/>STRUCTURE
               </h1>
               <p className="text-xl leading-relaxed opacity-80 mb-12 max-w-lg">
-                The Blueprint is our precise methodology for structural correction and performance optimization. We don't just treat pain; we redesign how you move.
+                The Blueprint is our precise methodology for structural correction and performance optimization. We don&apos;t just treat pain; we redesign how you move.
               </p>
               <Link href="/booking/modal" className="inline-block bg-[#132644] text-white font-bold px-12 py-6 uppercase tracking-widest hover:bg-[#fe7833] transition-all">
                 Schedule Assessment
