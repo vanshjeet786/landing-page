@@ -7,7 +7,9 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --ext .js,.jsx,.ts,.tsx"
   },
   "keywords": [],
   "author": "",
@@ -30,6 +32,8 @@
   },
   "devDependencies": {
     "@types/node": "25.9.1",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^14.2.35",
     "playwright": "^1.60.0",
     "typescript": "6.0.3"
   }

@@ -26,7 +26,7 @@ export default function NeoHumanWomens() {
           <div className="flex flex-col md:flex-row gap-24">
             <div className="flex-1">
               <div className="bg-black/60 backdrop-blur-xl p-12 border border-white/10">
-                <span className="text-lime font-bold uppercase tracking-[0.4em] text-xs mb-8 block">Clinical Focus // Women's Health</span>
+                <span className="text-lime font-bold uppercase tracking-[0.4em] text-xs mb-8 block">Clinical Focus // Women&apos;s Health</span>
                 <h1 className="text-6xl md:text-8xl font-bold uppercase tracking-tighter mb-12">PELVIC FLOOR <br/><span className="italic text-lime">MASTERY</span></h1>
                 <p className="text-xl opacity-60 max-w-xl mb-12">
                   Advanced diagnostic scanning for pelvic health. We use objective data to create precise, non-invasive recovery protocols.
