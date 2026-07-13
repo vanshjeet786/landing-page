@@ -20,7 +20,7 @@ export default function ChampionshipHome() {
             </Link>
           </div>
           <div className="hidden md:flex items-center gap-10 font-bold text-xs uppercase tracking-widest">
-            <Link href={`/womens-health?concept=${concept}`} className="hover:text-[#cff065]">Women's Health</Link>
+            <Link href={`/womens-health?concept=${concept}`} className="hover:text-[#cff065]">Women&apos;s Health</Link>
             <Link href="#" className="hover:text-[#cff065]">Clinics</Link>
           </div>
           <div className="hidden md:flex items-center gap-6">

@@ -18,7 +18,7 @@ export default function NeoHumanHome() {
         </Link>
         <div className="flex items-center gap-12">
           <nav className="hidden md:flex gap-8 font-bold text-[10px] uppercase tracking-[0.3em]">
-             <Link href={`/womens-health?concept=${concept}`} className="hover:text-lime">Women's Health</Link>
+             <Link href={`/womens-health?concept=${concept}`} className="hover:text-lime">Women&apos;s Health</Link>
              <Link href="#" className="hover:text-lime">Clinics</Link>
           </nav>
           <Link href="/booking/modal" className="bg-lime text-black px-6 py-2 font-bold uppercase text-xs tracking-widest">

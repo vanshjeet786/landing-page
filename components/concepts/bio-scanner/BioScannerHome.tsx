@@ -19,7 +19,7 @@ export default function BioScannerHome() {
           </Link>
           <div className="flex gap-4 items-center">
              <nav className="hidden md:flex gap-8 font-bold text-[10px] uppercase tracking-widest mr-8">
-                <Link href={`/womens-health?concept=${concept}`} className="hover:text-lime">Women's Health</Link>
+                <Link href={`/womens-health?concept=${concept}`} className="hover:text-lime">Women&apos;s Health</Link>
                 <a href="#" className="hover:text-lime">Clinic_Locator</a>
              </nav>
              <Link href="/booking/modal" className="bg-lime text-black px-6 py-2 text-xs font-bold uppercase tracking-widest hover:scale-105 transition-transform">

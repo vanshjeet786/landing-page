@@ -18,7 +18,7 @@ export default function KineticFlowHome() {
         </Link>
         <div className="flex items-center gap-12">
           <nav className="hidden lg:flex gap-12 font-bold text-xs uppercase tracking-[0.3em] opacity-40">
-            <Link href={`/womens-health?concept=${concept}`} className="hover:text-[#addcec]">Women's Health</Link>
+            <Link href={`/womens-health?concept=${concept}`} className="hover:text-[#addcec]">Women&apos;s Health</Link>
             <a href="#">Science</a>
             <a href="#">Clinics</a>
           </nav>
@@ -35,7 +35,7 @@ export default function KineticFlowHome() {
               FLUID <br/>MOTION
             </h1>
             <p className="text-3xl font-light leading-tight text-[#132644]/60 max-w-2xl mb-16">
-              Recovery isn't just about stopping the pain. It's about restoring the natural, effortless flow of your kinetic chain.
+              Recovery isn&apos;t just about stopping the pain. It&apos;s about restoring the natural, effortless flow of your kinetic chain.
             </p>
             <div className="flex items-center gap-8">
                <Link href="/booking/modal" className="group flex items-center gap-4">
